@@ -1,0 +1,120 @@
+turboai/ml/inverse_loading.py:76: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  self.train_loss = float(loss)
+inverse network trained in 195 s (final loss 0.0054)
+Info    : Reconstructing periodicity for curve connection 3 - 4
+Warning : Unknown point 627
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Nurb)
+Info    : [ 10%] Meshing curve 2 (Nurb)
+Info    : [ 20%] Meshing curve 4 (Nurb)
+Info    : [ 30%] Meshing curve 5 (Line)
+Info    : [ 30%] Meshing curve 6 (Line)
+Info    : [ 40%] Meshing curve 8 (Extruded)
+Info    : [ 40%] Meshing curve 9 (Extruded)
+Info    : [ 50%] Meshing curve 10 (Extruded)
+Info    : [ 60%] Meshing curve 11 (Extruded)
+Info    : [ 60%] Meshing curve 12 (Extruded)
+Info    : [ 70%] Meshing curve 13 (Extruded)
+Info    : [ 70%] Meshing curve 15 (Extruded)
+Info    : [ 80%] Meshing curve 16 (Extruded)
+Info    : [ 80%] Meshing curve 20 (Extruded)
+Info    : [ 90%] Meshing curve 24 (Extruded)
+Info    : [ 90%] Meshing curve 31 (Extruded)
+Info    : [100%] Meshing curve 32 (Extruded)
+Info    : [100%] Meshing curve 3 (Nurb) as a copy of curve 4
+Warning : Could not converge parametrisation of (-0.0524389,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0498779,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0473168,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0447557,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0421947,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0396336,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0370725,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0345115,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0293893,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (-0.0242672,0.0274823,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (0.0895115,0.0781333,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (0.0920725,0.0781333,0) on curve 3, taking parameter with lowest error
+Warning : Could not converge parametrisation of (0.107439,0.0781333,0) on curve 3, taking parameter with lowest error
+Info    : [100%] Meshing curve 10 (Extruded)
+Info    : Done meshing 1D (Wall 0.280356s, CPU 0.216232s)
+Info    : Meshing 2D...
+Info    : [  0%] Meshing surface 1 (Plane, Frontal-Delaunay)
+Info    : [  0%] Blossom: 19033 internal 1852 closed
+Info    : [  0%] Blossom recombination completed (Wall 2.31849s, CPU 2.31324s): 39379 quads, 986 triangles, 0 invalid quads, 1 quads with Q < 0.1, avg Q = 0.96287, min Q = 0.0220398
+Info    : [ 20%] Meshing surface 17 (Extruded)
+Info    : [ 30%] Meshing surface 21 (Extruded)
+Info    : [ 40%] Meshing surface 25 (Extruded)
+Info    : [ 60%] Meshing surface 29 (Extruded)
+Info    : [ 70%] Meshing surface 33 (Extruded)
+Info    : [ 80%] Meshing surface 37 (Extruded)
+Info    : [ 90%] Meshing surface 38 (Extruded)
+Info    : Done meshing 2D (Wall 3.76565s, CPU 3.74463s)
+Info    : Meshing 3D...
+Info    : Meshing volume 1 (Extruded)
+Info    : Done meshing 3D (Wall 0.29822s, CPU 0.292006s)
+Info    : Optimizing mesh...
+Info    : Done optimizing mesh (Wall 0.00428724s, CPU 0.004287s)
+Info    : Reconstructing periodicity for curve connection 3 - 4
+Info    : 82875 nodes 127948 elements
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :    14 warnings
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+Info    : Writing '~/turboai-runs/datasets/inverse/geometry/inv_exp_MUR43.msh'...
+Info    : Done writing '~/turboai-runs/datasets/inverse/geometry/inv_exp_MUR43.msh'
+cells=40365  -> ~/turboai-runs/datasets/inverse/geometry/inv_exp_MUR43.msh
+{
+ "target": "exp:MUR43",
+ "label": "measured loading of MUR43 (VKI experiment)",
+ "M2is": 0.84,
+ "alpha": 0.0,
+ "inverse_net_ms": 14.737844467163086,
+ "params_inverse_net": {
+  "a1": 0.03,
+  "a2": -0.03,
+  "a3": 0.014324522671026898,
+  "b1": 0.25,
+  "b2": -0.25,
+  "dstagger": 0.9468140477453612
+ },
+ "params": {
+  "a1": 0.019561533062352292,
+  "a2": -0.02365381749026175,
+  "a3": 0.0045871642479582515,
+  "b1": 0.05486007640883164,
+  "b2": 0.11543452855148284,
+  "dstagger": -0.9508718922057597
+ },
+ "params_true": null,
+ "n_distinct_solutions": 1,
+ "surrogate_rms_p_pct": [
+  1.4368439101325186,
+  0.20853492852289762
+ ],
+ "geometry": {
+  "valid": true,
+  "throat_mm": 15.470249632352704,
+  "min_thickness_mm": 2.330214121831811,
+  "axial_chord_mm": 37.809068918248535
+ },
+ "cfd": {
+  "status": "ok",
+  "wall_s": 571.0732433795929,
+  "rms_p_pct_SS_PS": [
+   1.357059373787301,
+   0.2260370432328892
+  ],
+  "max_abs_dMis": 0.06343941174694823,
+  "rms_p_pct_at_experiment": [
+   1.6332179757430862,
+   0.36693181884688914
+  ]
+ },
+ "baseline_cfd_rms_p_pct_at_experiment": [
+  1.9047502208811826,
+  0.24839385104144202
+ ]
+}

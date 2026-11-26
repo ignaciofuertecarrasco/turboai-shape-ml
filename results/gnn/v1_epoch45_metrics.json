@@ -1,0 +1,7 @@
+{
+ "description": "MeshGraphNet v1 (5 node inputs, 3 edge inputs, single-scale Delaunay graph, unweighted loss, hidden 64, 6 layers), checkpoint after 45 of 120 planned epochs; training stopped because the test error had plateaued since epoch 30.",
+ "test": {"rel_l2": {"Mach": 0.1412, "p/P0": 0.1355, "Ux/a0": 0.2102, "Uy/a0": 0.1183}, "wall_Mis_mae": 0.0371},
+ "ood": {"rel_l2": {"Mach": 0.1504, "p/P0": 0.1412, "Ux/a0": 0.1959, "Uy/a0": 0.1267}, "wall_Mis_mae": 0.0345},
+ "defect_change_check": {"n_defects": 19, "mean_abs_dMis_cfd": 0.0028, "mean_abs_error_of_predicted_change": 0.0091,
+                         "mean_abs_gnn_error_on_defect_blades": 0.0164}
+}

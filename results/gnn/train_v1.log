@@ -1,0 +1,14 @@
+~/venv-turboai/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+MeshGraphNet: 251k parameters; graphs: train 128, test 32, ood 16
+epoch    0  train MSE 0.4119  test rel. L2 (Mach) 0.4855  (2.7 min)
+epoch    5  train MSE 0.0533  test rel. L2 (Mach) 0.2001  (10.7 min)
+epoch   10  train MSE 0.0392  test rel. L2 (Mach) 0.1819  (18.2 min)
+epoch   15  train MSE 0.0311  test rel. L2 (Mach) 0.1449  (25.3 min)
+epoch   20  train MSE 0.0274  test rel. L2 (Mach) 0.1457  (32.3 min)
+epoch   25  train MSE 0.0254  test rel. L2 (Mach) 0.1378  (40.5 min)
+epoch   30  train MSE 0.0242  test rel. L2 (Mach) 0.1335  (47.2 min)
+epoch   35  train MSE 0.0220  test rel. L2 (Mach) 0.1260  (56.9 min)
+epoch   40  train MSE 0.0218  test rel. L2 (Mach) 0.1315  (70.3 min)
+epoch   45  train MSE 0.0206  test rel. L2 (Mach) 0.1412  (84.1 min)

@@ -1,0 +1,23 @@
+~/venv-turboai/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+MeshGraphNet: 326k parameters; graphs: train 128, test 32, ood 16
+epoch    0  train loss 0.3702  test rel. L2 (Mach) 0.3658  test wall-Mis MAE 0.0761  (6.1 min)
+epoch    5  train loss 0.0420  test rel. L2 (Mach) 0.1692  test wall-Mis MAE 0.0719  (23.6 min)
+epoch   10  train loss 0.0304  test rel. L2 (Mach) 0.1587  test wall-Mis MAE 0.0640  (39.0 min)
+epoch   15  train loss 0.0270  test rel. L2 (Mach) 0.1333  test wall-Mis MAE 0.0387  (54.5 min)
+epoch   20  train loss 0.0229  test rel. L2 (Mach) 0.1142  test wall-Mis MAE 0.0411  (70.2 min)
+epoch   25  train loss 0.0197  test rel. L2 (Mach) 0.1201  test wall-Mis MAE 0.0337  (85.6 min)
+epoch   30  train loss 0.0204  test rel. L2 (Mach) 0.1118  test wall-Mis MAE 0.0423  (101.1 min)
+epoch   35  train loss 0.0182  test rel. L2 (Mach) 0.1171  test wall-Mis MAE 0.0326  (116.5 min)
+epoch   40  train loss 0.0161  test rel. L2 (Mach) 0.1095  test wall-Mis MAE 0.0304  (131.7 min)
+epoch   45  train loss 0.0155  test rel. L2 (Mach) 0.1111  test wall-Mis MAE 0.0313  (146.9 min)
+epoch   50  train loss 0.0142  test rel. L2 (Mach) 0.1049  test wall-Mis MAE 0.0311  (162.1 min)
+epoch   55  train loss 0.0132  test rel. L2 (Mach) 0.1023  test wall-Mis MAE 0.0340  (180.1 min)
+epoch   60  train loss 0.0117  test rel. L2 (Mach) 0.1027  test wall-Mis MAE 0.0278  (191.7 min)
+epoch   65  train loss 0.0108  test rel. L2 (Mach) 0.1004  test wall-Mis MAE 0.0282  (198.7 min)
+epoch   70  train loss 0.0102  test rel. L2 (Mach) 0.0996  test wall-Mis MAE 0.0292  (205.6 min)
+epoch   75  train loss 0.0095  test rel. L2 (Mach) 0.0994  test wall-Mis MAE 0.0285  (212.5 min)
+epoch   79  train loss 0.0093  test rel. L2 (Mach) 0.0994  test wall-Mis MAE 0.0277  (218.1 min)
+test {"Mach": 0.09935563802719116, "p/P0": 0.10716520249843597, "Ux/a0": 0.14517979323863983, "Uy/a0": 0.07251473516225815} wall Mis MAE 0.02772845628274596
+ood {"Mach": 0.11587358266115189, "p/P0": 0.10794238746166229, "Ux/a0": 0.13261479139328003, "Uy/a0": 0.08927445113658905} wall Mis MAE 0.024933847550012943
