@@ -132,7 +132,8 @@ def main():
         res["cfd"] = {t: {k: cfd[t][k] for k in ("zeta", "alpha2_deg", "mdot_per_m", "wall_s")} for t in cfd}
         figure(out, res)
         print(json.dumps(res["cfd"], indent=1))
-    (out / "design.json").write_text(json.dumps(res, indent=1))
+    # without the CFD check the published design.json (and its figure) are left untouched
+    (out / ("design_no_cfd.json" if a.no_cfd else "design.json")).write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":

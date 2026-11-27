@@ -87,6 +87,9 @@ python -m turboai_shape.meshgraphnet predict --params a2=0.01,b1=-0.1 --bump upp
 
 The CFD checks call the OpenFOAM wrapper of the core package; `scripts/run.sh` loads OpenFOAM and the
 Python environment.
+Add `--no-cfd` to the optimisation and inverse-design commands to skip the CFD check; the results then go
+to `*_no_cfd.json` and the published ones are left as they are. The `exp:` target needs the VKI measurements,
+which `bash scripts/reproduce.sh geometry` in TurboAI downloads.
 
 ## Repository layout
 

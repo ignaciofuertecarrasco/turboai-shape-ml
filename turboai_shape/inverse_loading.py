@@ -165,7 +165,11 @@ def experiment(point):
     The file lists the suction side from LE to TE (20 points), then the pressure side from the TE
     region back to the LE.
     """
-    e = np.loadtxt(LS89_EXP / point.lower() / "pressureDistribution.dat", skiprows=2)
+    f = LS89_EXP / point.lower() / "pressureDistribution.dat"
+    if not f.exists():
+        raise FileNotFoundError(f"{f} not found: the VKI measurements are not redistributed with the code. "
+                                "Download them with `bash scripts/reproduce.sh geometry` in the TurboAI repository.")
+    e = np.loadtxt(f, skiprows=2)
     x, mis = e[:, 0] / (AXIAL_CHORD * 1e3), e[:, 4]
     i_te = int(np.argmax(e[:, 2]))                      # largest surface coordinate = TE
     ss = slice(0, i_te + 1)
@@ -203,7 +207,8 @@ def main():
     inv = InverseNet(pod)
     print(f"inverse network trained in {time.time() - t0:.0f} s (final loss {inv.train_loss:.4f})", flush=True)
 
-    previous = out / "inverse.json"
+    # without the CFD check the results go to a separate file, so the published ones are never overwritten
+    previous = out / ("inverse_no_cfd.json" if a.no_cfd else "inverse.json")
     results = [r for r in (json.loads(previous.read_text()) if previous.exists() else [])
                if r["target"] not in a.target]
     for spec in a.target:
@@ -234,8 +239,9 @@ def main():
                      xy_base=fam.make(), xy_true=fam.make(p_true) if p_true else np.zeros((0, 2)))
         results.append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "distinct"}, indent=1), flush=True)
-    (out / "inverse.json").write_text(json.dumps(results, indent=1))
-    figure(out, results)
+    previous.write_text(json.dumps(results, indent=1))
+    if not a.no_cfd:
+        figure(out, results)
 
 
 def figure(out, results):
@@ -259,8 +265,11 @@ def figure(out, results):
             ax.plot(xs, z["target"][sl], "k--", lw=1.6, label="target" if first else None)
             ax.plot(xs, z["cfd"][sl], "C3", lw=1.6, label="CFD of the proposed blade" if first else None)
         if r["target"].startswith("exp:"):
-            sx, sm, px, pm = experiment(r["target"].split(":", 1)[1])
-            ax.plot(np.r_[sx, px], np.r_[sm, pm], "ko", mfc="w", ms=4, label="measurement")
+            try:
+                sx, sm, px, pm = experiment(r["target"].split(":", 1)[1])
+                ax.plot(np.r_[sx, px], np.r_[sm, pm], "ko", mfc="w", ms=4, label="measurement")
+            except FileNotFoundError as err:
+                print("figure without the measured points:", err)
         ins = ax.inset_axes([0.02, 0.52, 0.3, 0.46])
         ins.fill(*z["xy_base"].T, fc="none", ec="0.6", lw=1)
         if len(z["xy_true"]):

@@ -5,3 +5,5 @@ build/
 .pytest_cache/
 .ruff_cache/
 docs/
+results/design/design_no_cfd.json
+results/inverse/inverse_no_cfd.json
