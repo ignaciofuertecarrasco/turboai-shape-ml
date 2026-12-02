@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: ten small open-source projects around one public turbine benchmark</sub><br>
-  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <b>shape ML</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-damage">damage</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-incidence">incidence</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a></sub>
+  <sub>Part of <a href="https://ignaciofuertecarrasco.github.io/cax-portfolio/"><b>One turbine vane, the whole CAX chain</b></a>: twelve small open-source projects around one public turbine benchmark</sub><br>
+  <sub><a href="https://github.com/ignaciofuertecarrasco/TurboAI">CFD</a> · <a href="https://github.com/ignaciofuertecarrasco/openfoam-viscous-work">viscous work</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-surrogates">surrogates</a> · <b>shape ML</b> · <a href="https://github.com/ignaciofuertecarrasco/turboai-damage">damage</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent">agent</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-thermomech">CAD → FEA → CAM</a> · <a href="https://github.com/ignaciofuertecarrasco/cax-components">components</a> · <a href="https://github.com/ignaciofuertecarrasco/vane-incidence">incidence</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-neural-operator">neural operator</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-multifidelity">multi-fidelity</a> · <a href="https://github.com/ignaciofuertecarrasco/turboai-agent-eval">agent evaluation</a></sub>
 </p>
 <!-- header:end -->
 
@@ -24,9 +24,9 @@ a minimum-loss blade (-10.5 % loss, confirmed by CFD) and blades designed from a
 <!-- glance:start -->
 ## At a glance
 
-| **176** | **6×** | **none** | **−10.5 %** |
+| **176** | **6×** | **none** | **−10 % / +20 %** |
 |:-:|:-:|:-:|:-:|
-| OpenFOAM blades, each with its own mesh | more accurate: Gaussian process vs MeshGraphNet in the family | loss of accuracy of the graph network outside the family | loss of the optimised blade, confirmed by a new CFD run |
+| OpenFOAM blades, each with its own mesh | more accurate: Gaussian process vs MeshGraphNet in the family | loss of accuracy of the graph network outside the family | loss of the optimised blade at its design point / near choking, both by CFD |
 <!-- glance:end -->
 
 
@@ -66,6 +66,23 @@ suction-side loading moved aft; a new OpenFOAM run confirms ζ 4.80 % → 4.29 %
 within 0.05 deg and mass flow within 0.6 %.
 
 ![design](results/design/design.png)
+
+**Is the optimum robust?** (`turboai_shape.robustness`, 20 CFD runs) An optimum found at one operating point has to
+be checked on a finer mesh and away from that point before it means anything. Both blades were run on the coarse
+and on the fine mesh at the design point, at exit Mach 0.80 and 1.00, and at ±10° of incidence:
+
+![robustness of the optimised blade](results/design/robustness.png)
+
+* The gain is a property of the blade, not of the mesh: -10.2 % on the fine mesh against -10.5 % on the coarse one.
+* It holds at exit Mach 0.80 and at ±10° of incidence (-10 % to -11 %).
+* **It does not hold near choking**: at exit Mach 1.00 the optimised blade loses 20 % more than the LS-89 and passes
+  1.9 % more mass flow. Moving the suction-side loading aft removes loss at Mach 0.90, but at Mach 1.00 it raises
+  the suction-side peak from Mach 1.15 to 1.22 and moves it from 88 % to 95 % of the axial chord: a stronger shock
+  just upstream of the trailing edge.
+
+The optimisation did what it was asked; the question was too narrow. A real design would optimise over a range of
+operating points (for example a weighted loss at Mach 0.80, 0.90 and 1.00) with the mass flow constrained at
+every one of them.
 
 **Inverse design:** given a target isentropic Mach distribution, find the blade. A network gives a first guess in
 about 10 ms, a constrained search over the Gaussian processes refines it, and every answer is checked with CFD:
@@ -117,6 +134,8 @@ which `bash scripts/reproduce.sh geometry` in TurboAI downloads.
 | 8 | [cax-components](https://github.com/ignaciofuertecarrasco/cax-components) | CFD, FEA and a differentiable surrogate as Tesseract components |
 | 9 | [vane-incidence](https://github.com/ignaciofuertecarrasco/vane-incidence) | What ±20° of off-design incidence does to loss, heat transfer and metal temperature |
 | 10 | [turboai-neural-operator](https://github.com/ignaciofuertecarrasco/turboai-neural-operator) | Can a neural operator learn the whole flow field from the blade geometry alone? |
+| 11 | [turboai-multifidelity](https://github.com/ignaciofuertecarrasco/turboai-multifidelity) | Many coarse-mesh runs and a few fine-mesh runs: how few fine runs are enough? |
+| 12 | [turboai-agent-eval](https://github.com/ignaciofuertecarrasco/turboai-agent-eval) | How well do small local LLMs use simulation tools, and what does a harness add? |
 
 Overview page: https://ignaciofuertecarrasco.github.io/cax-portfolio/
 

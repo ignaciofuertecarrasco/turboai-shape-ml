@@ -157,8 +157,10 @@ def figures(npz, out):
     ax.loglog(*curve.T, "o-")
     ax.xaxis.set_major_locator(FixedLocator(curve[:, 0]))
     ax.yaxis.set_major_locator(FixedLocator([0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8]))
-    for n, e in curve:
-        ax.annotate(f"{e:.2f}", (n, e), textcoords="offset points", xytext=(6, 6), fontsize=9)
+    for k, (n, e) in enumerate(curve):
+        last = k == len(curve) - 1                    # the last label goes to the left, inside the axes
+        ax.annotate(f"{e:.2f}", (n, e), textcoords="offset points", xytext=(-8, 6) if last else (6, 6),
+                    ha="right" if last else "left", fontsize=9)
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_major_formatter(ScalarFormatter())
         axis.set_minor_formatter(plt.NullFormatter())
